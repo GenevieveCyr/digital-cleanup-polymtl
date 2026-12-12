@@ -1,251 +1,159 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CA">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Baromètre Digital Clean-Up Day 2026</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-        .container {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-        h1 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 10px;
-        }
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
-        .update-date {
-            text-align: center;
-            background: #e3f2fd;
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            color: #1976d2;
-            font-weight: 500;
-            font-size: 15px;
-        }
-        .barometre-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-        @media (max-width: 768px) {
-            .barometre-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        .barometre {
-            text-align: center;
-        }
-        .barometre h2 {
-            color: #667eea;
-            margin-bottom: 20px;
-            font-size: 24px;
-        }
-        .gauge-container {
-            position: relative;
-            width: 200px;
-            height: 200px;
-            margin: 0 auto 20px;
-        }
-        .gauge {
-            width: 200px;
-            height: 200px;
-        }
-        .gauge-value {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 36px;
-            font-weight: bold;
-            color: #333;
-        }
-        .gauge-label {
-            font-size: 14px;
-            color: #666;
-            margin-top: -10px;
-        }
-        .stats {
-            margin-top: 15px;
-            padding: 15px;
-            background: #f5f5f5;
-            border-radius: 10px;
-        }
-        .stats-row {
-            display: flex;
-            justify-content: space-between;
-            margin: 5px 0;
-            font-size: 14px;
-        }
-        .stats-label {
-            color: #666;
-        }
-        .stats-value {
-            font-weight: bold;
-            color: #333;
-        }
-        .last-year {
-            text-align: center;
-            padding: 20px;
-            background: #fff3cd;
-            border-radius: 10px;
-            margin-bottom: 30px;
-        }
-        .last-year h3 {
-            margin: 0 0 10px 0;
-            color: #856404;
-        }
-        .last-year p {
-            margin: 5px 0;
-            color: #856404;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baromètre Digital Clean-Up Day 2027</title>
+<style>
+  :root {
+    --bleu: #6b7fe3;
+    --vert: #16b886;
+    --gris: #e2e2e2;
+    --texte: #2b2b2b;
+    --texte-sec: #6b6b6b;
+    --fond-info: #e6f1fb;
+    --texte-info: #185fa5;
+    --fond-hist: #fdf3d4;
+    --texte-hist: #7a5a00;
+    --fond-carte: #f5f5f5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texte);
+    background: #ffffff;
+    margin: 0;
+    padding: 24px 16px;
+  }
+  .conteneur { max-width: 900px; margin: 0 auto; text-align: center; }
+  h1 { font-size: 1.8rem; margin: 0; }
+  .sous-titre { color: var(--texte-sec); font-size: 0.9rem; margin: 6px 0 20px; }
+  .bandeau {
+    background: var(--fond-info); color: var(--texte-info);
+    border-radius: 8px; padding: 10px; font-size: 0.9rem; margin-bottom: 20px;
+  }
+  .historique {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px; margin-bottom: 32px;
+  }
+  .hist {
+    background: var(--fond-hist); color: var(--texte-hist);
+    border-radius: 10px; padding: 16px;
+  }
+  .hist h2 { font-size: 1.05rem; margin: 0 0 6px; }
+  .hist p { margin: 2px 0; font-size: 0.95rem; }
+  .jauges {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+  }
+  .jauge h2 { font-size: 1.3rem; margin: 0 0 12px; }
+  .jauge.participants h2 { color: var(--bleu); }
+  .jauge.donnees h2 { color: var(--vert); }
+  .anneau { position: relative; width: 180px; height: 180px; margin: 0 auto; }
+  .anneau svg { transform: rotate(-90deg); }
+  .anneau .valeur {
+    position: absolute; inset: 0; display: flex; align-items: center;
+    justify-content: center; font-size: 2rem; font-weight: 700;
+  }
+  .pourcent { color: var(--texte-sec); font-size: 0.85rem; margin: 6px 0 14px; }
+  .details {
+    background: var(--fond-carte); border-radius: 8px; padding: 12px 16px;
+    font-size: 0.9rem; text-align: left;
+  }
+  .details div { display: flex; justify-content: space-between; padding: 2px 0; }
+  .details span:last-child { font-weight: 700; }
+  footer { margin-top: 32px; font-size: 0.8rem; color: var(--texte-sec); }
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>🌱 Baromètre Digital Clean-Up Day 2026</h1>
-        <p class="subtitle">Suivez notre progression</p>
-        
-        <div class="update-date">
-            📅 Dernière mise à jour : <span id="last-update"></span>
-        </div>
+<div class="conteneur">
 
-        <div class="last-year">
-            <h3>📊 Résultats 2025</h3>
-            <p><strong>171 personnes</strong> ont libéré <strong>10 932 Go</strong> de données</p>
-        </div>
+  <h1>🌱 Baromètre Digital Clean-Up Day 2027</h1>
+  <p class="sous-titre">Suivez notre progression</p>
 
-        <div class="barometre-grid">
-            <!-- Baromètre Participants -->
-            <div class="barometre">
-                <h2>👥 Participants</h2>
-                <div class="gauge-container">
-                    <svg class="gauge" viewBox="0 0 200 200">
-                        <circle cx="100" cy="100" r="90" fill="none" stroke="#e0e0e0" stroke-width="20"/>
-                        <circle id="gauge-participants" cx="100" cy="100" r="90" fill="none" stroke="#667eea" stroke-width="20" 
-                                stroke-dasharray="565.48" stroke-dashoffset="565.48" 
-                                transform="rotate(-90 100 100)" stroke-linecap="round"/>
-                    </svg>
-                    <div class="gauge-value" id="participants-value">0</div>
-                </div>
-                <div class="gauge-label" id="participants-percent">0%</div>
-                <div class="stats">
-                    <div class="stats-row">
-                        <span class="stats-label">Actuel:</span>
-                        <span class="stats-value" id="participants-current">0</span>
-                    </div>
-                    <div class="stats-row">
-                        <span class="stats-label">Objectif:</span>
-                        <span class="stats-value" id="participants-target">700</span>
-                    </div>
-                    <div class="stats-row">
-                        <span class="stats-label">Restant:</span>
-                        <span class="stats-value" id="participants-remaining">700</span>
-                    </div>
-                </div>
-            </div>
+  <div class="bandeau">📅 Dernière mise à jour : <span id="maj"></span></div>
 
-            <!-- Baromètre Données -->
-            <div class="barometre">
-                <h2>💾 Données libérées</h2>
-                <div class="gauge-container">
-                    <svg class="gauge" viewBox="0 0 200 200">
-                        <circle cx="100" cy="100" r="90" fill="none" stroke="#e0e0e0" stroke-width="20"/>
-                        <circle id="gauge-data" cx="100" cy="100" r="90" fill="none" stroke="#10b981" stroke-width="20" 
-                                stroke-dasharray="565.48" stroke-dashoffset="565.48" 
-                                transform="rotate(-90 100 100)" stroke-linecap="round"/>
-                    </svg>
-                    <div class="gauge-value" id="data-value">0</div>
-                </div>
-                <div class="gauge-label" id="data-percent">0%</div>
-                <div class="stats">
-                    <div class="stats-row">
-                        <span class="stats-label">Actuel:</span>
-                        <span class="stats-value" id="data-current">0 Go</span>
-                    </div>
-                    <div class="stats-row">
-                        <span class="stats-label">Objectif:</span>
-                        <span class="stats-value" id="data-target">30 000 Go</span>
-                    </div>
-                    <div class="stats-row">
-                        <span class="stats-label">Restant:</span>
-                        <span class="stats-value" id="data-remaining">30 000 Go</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <div class="historique">
+    <div class="hist">
+      <h2>📊 Résultats 2025</h2>
+      <p><strong>171 personnes</strong> ont libéré <strong>10 932 Go</strong> de données</p>
+    </div>
+    <div class="hist">
+      <h2>📊 Résultats 2026</h2>
+      <p><strong>268 personnes</strong> ont libéré <strong>30 184 Go</strong> de données</p>
+      <p>Environ <strong>7 546 kg de CO₂</strong> évités</p>
+    </div>
+  </div>
+
+  <div class="jauges">
+    <div class="jauge participants">
+      <h2>👥 Participants</h2>
+      <div class="anneau">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="72" fill="none" stroke="var(--gris)" stroke-width="16"/>
+          <circle id="arc-part" cx="90" cy="90" r="72" fill="none" stroke="var(--bleu)"
+                  stroke-width="16" stroke-linecap="round"/>
+        </svg>
+        <div class="valeur" id="val-part"></div>
+      </div>
+      <p class="pourcent" id="pct-part"></p>
+      <div class="details">
+        <div><span>Actuel :</span><span id="act-part"></span></div>
+        <div><span>Objectif :</span><span id="obj-part"></span></div>
+        <div><span>Restant :</span><span id="res-part"></span></div>
+      </div>
     </div>
 
-    <script>
-        // ============================================
-        // CONFIGURATION - MODIFIEZ CES VALEURS
-        // ============================================
-        const CURRENT_PARTICIPANTS = 266;       // Nombre actuel de participants
-        const CURRENT_DATA_GB = 30184;        // Données actuelles en Go
-        const LAST_UPDATE = "21 mars 2026"; // Date de mise à jour
-        
-        // Objectifs
-        const TARGET_PARTICIPANTS = 500;
-        const TARGET_DATA_GB = 25000;
-        
-        // ============================================
-        // NE PAS MODIFIER EN DESSOUS DE CETTE LIGNE
-        // ============================================
-        
-        function updateGauge(elementId, current, target) {
-            const percentage = Math.min((current / target) * 100, 100);
-            const circumference = 565.48;
-            const offset = circumference - (percentage / 100) * circumference;
-            
-            document.getElementById(elementId).style.strokeDashoffset = offset;
-            return percentage;
-        }
+    <div class="jauge donnees">
+      <h2>💾 Données libérées</h2>
+      <div class="anneau">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="72" fill="none" stroke="var(--gris)" stroke-width="16"/>
+          <circle id="arc-go" cx="90" cy="90" r="72" fill="none" stroke="var(--vert)"
+                  stroke-width="16" stroke-linecap="round"/>
+        </svg>
+        <div class="valeur" id="val-go"></div>
+      </div>
+      <p class="pourcent" id="pct-go"></p>
+      <div class="details">
+        <div><span>Actuel :</span><span id="act-go"></span></div>
+        <div><span>Objectif :</span><span id="obj-go"></span></div>
+        <div><span>Restant :</span><span id="res-go"></span></div>
+      </div>
+    </div>
+  </div>
 
-        function formatNumber(num) {
-            return num.toLocaleString('fr-FR');
-        }
+  <footer>Digital Clean-Up Day, Polytechnique Montréal</footer>
+</div>
 
-        function updateDisplay() {
-            // Participants
-            const participantsPercent = updateGauge('gauge-participants', CURRENT_PARTICIPANTS, TARGET_PARTICIPANTS);
-            document.getElementById('participants-value').textContent = formatNumber(CURRENT_PARTICIPANTS);
-            document.getElementById('participants-percent').textContent = Math.round(participantsPercent) + '%';
-            document.getElementById('participants-current').textContent = formatNumber(CURRENT_PARTICIPANTS);
-            document.getElementById('participants-target').textContent = formatNumber(TARGET_PARTICIPANTS);
-            document.getElementById('participants-remaining').textContent = formatNumber(Math.max(0, TARGET_PARTICIPANTS - CURRENT_PARTICIPANTS));
-            
-            // Données
-            const dataPercent = updateGauge('gauge-data', CURRENT_DATA_GB, TARGET_DATA_GB);
-            document.getElementById('data-value').textContent = formatNumber(CURRENT_DATA_GB);
-            document.getElementById('data-percent').textContent = Math.round(dataPercent) + '%';
-            document.getElementById('data-current').textContent = formatNumber(CURRENT_DATA_GB) + ' Go';
-            document.getElementById('data-target').textContent = formatNumber(TARGET_DATA_GB) + ' Go';
-            document.getElementById('data-remaining').textContent = formatNumber(Math.max(0, TARGET_DATA_GB - CURRENT_DATA_GB)) + ' Go';
-            
-            // Date de mise à jour
-            document.getElementById('last-update').textContent = LAST_UPDATE;
-        }
+<script>
+  // ===== À METTRE À JOUR APRÈS CHAQUE COMPILATION =====
+  const MISE_A_JOUR = "11 décembre 2026";
+  const PARTICIPANTS_ACTUEL = 71;
+  const PARTICIPANTS_OBJECTIF = 500;
+  const GO_ACTUEL = 2670;
+  const GO_OBJECTIF = 40000;
+  // =====================================================
 
-        // Initialiser l'affichage
-        updateDisplay();
-    </script>
+  const fmt = n => n.toLocaleString("fr-CA");
+  const CIRC = 2 * Math.PI * 72;
+
+  function remplir(suffixe, actuel, objectif, unite) {
+    const pct = objectif > 0 ? Math.min(100, Math.round(actuel / objectif * 100)) : 0;
+    const arc = document.getElementById("arc-" + suffixe);
+    arc.setAttribute("stroke-dasharray", CIRC);
+    arc.setAttribute("stroke-dashoffset", CIRC * (1 - pct / 100));
+    if (pct === 0) arc.style.display = "none";
+    document.getElementById("val-" + suffixe).textContent = fmt(actuel);
+    document.getElementById("pct-" + suffixe).textContent = pct + " %";
+    document.getElementById("act-" + suffixe).textContent = fmt(actuel) + unite;
+    document.getElementById("obj-" + suffixe).textContent = fmt(objectif) + unite;
+    document.getElementById("res-" + suffixe).textContent = fmt(Math.max(0, objectif - actuel)) + unite;
+  }
+
+  document.getElementById("maj").textContent = MISE_A_JOUR;
+  remplir("part", PARTICIPANTS_ACTUEL, PARTICIPANTS_OBJECTIF, "");
+  remplir("go", GO_ACTUEL, GO_OBJECTIF, " Go");
+</script>
 </body>
 </html>
