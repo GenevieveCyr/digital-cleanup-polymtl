@@ -32,6 +32,9 @@
     background: var(--fond-info); color: var(--texte-info);
     border-radius: 8px; padding: 10px; font-size: 0.9rem; margin-bottom: 20px;
   }
+  .bandeau.limite {
+    background: #fcebeb; color: #a32d2d; font-size: 1rem; margin-bottom: 10px;
+  }
   .historique {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 14px; margin-bottom: 32px;
@@ -71,6 +74,7 @@
   <h1>🌱 Baromètre Digital Clean-Up Day 2027</h1>
   <p class="sous-titre">Suivez notre progression</p>
 
+  <div class="bandeau limite">⏰ Date limite de participation : <strong id="limite"></strong></div>
   <div class="bandeau">📅 Dernière mise à jour : <span id="maj"></span></div>
 
   <div class="historique">
@@ -128,10 +132,11 @@
 
 <script>
   // ===== À METTRE À JOUR APRÈS CHAQUE COMPILATION =====
-  const MISE_A_JOUR = "11 décembre 2026";
-  const PARTICIPANTS_ACTUEL = 71;
+  const DATE_LIMITE = "19 mars 2027, 23 h 59";
+  const MISE_A_JOUR = "à venir (mars 2027)";
+  const PARTICIPANTS_ACTUEL = 0;
   const PARTICIPANTS_OBJECTIF = 500;
-  const GO_ACTUEL = 2670;
+  const GO_ACTUEL = 0;
   const GO_OBJECTIF = 40000;
   // =====================================================
 
@@ -151,6 +156,7 @@
     document.getElementById("res-" + suffixe).textContent = fmt(Math.max(0, objectif - actuel)) + unite;
   }
 
+  document.getElementById("limite").textContent = DATE_LIMITE;
   document.getElementById("maj").textContent = MISE_A_JOUR;
   remplir("part", PARTICIPANTS_ACTUEL, PARTICIPANTS_OBJECTIF, "");
   remplir("go", GO_ACTUEL, GO_OBJECTIF, " Go");
